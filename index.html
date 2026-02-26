@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Rose Tattoo | Eugene, OR — Custom Tattoos & Body Art</title>
+<meta name="description" content="Iron Rose Tattoo is Eugene's premier custom tattoo studio. Walk-ins welcome. Specializing in blackwork, traditional, realism, and fine-line tattoo art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-card: #161616;
+  --text-primary: #e8e4de;
+  --text-secondary: #9a948b;
+  --accent: #c9442a;
+  --accent-glow: #e05535;
+  --gold: #c5a55a;
+  --gold-dim: #9a7f3f;
+  --border: #2a2a2a;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ========== NOISE TEXTURE OVERLAY ========== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ========== NAVIGATION ========== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-cta:hover { background: var(--accent-glow); transform: translateY(-1px); }
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  transition: all 0.3s;
+}
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(201,68,42,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(197,165,90,0.05) 0%, transparent 50%);
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+.hero-tagline {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero h1 .accent { color: var(--accent); }
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.btn-primary {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover { background: var(--accent-glow); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,68,42,0.3); }
+
+.btn-outline {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: transparent;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.2s forwards;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* ========== SECTIONS SHARED ========== */
+section { padding: 100px 24px; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-label {
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--accent);
+  margin: 20px auto 0;
+}
+
+/* ========== SERVICES ========== */
+#services { background: var(--bg-secondary); }
+
+.services-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 40px 28px;
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.service-card:hover { transform: translateY(-4px); border-color: #333; }
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.service-price {
+  margin-top: 16px;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+/* ========== GALLERY ========== */
+#gallery { background: var(--bg-primary); }
+
+.gallery-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.gallery-item {
+  aspect-ratio: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.4s;
+}
+
+.gallery-placeholder .icon { font-size: 2rem; opacity: 0.5; }
+
+.gallery-item:hover .gallery-placeholder { color: var(--text-primary); background: rgba(201,68,42,0.05); }
+
+.gallery-tags {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery-tag {
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.gallery-tag:hover, .gallery-tag.active {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: rgba(201,68,42,0.1);
+}
+
+/* ========== ABOUT / ARTISTS ========== */
+#about { background: var(--bg-secondary); }
+
+.about-layout {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-text p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  float: left;
+  line-height: 0.8;
+  margin-right: 8px;
+  margin-top: 6px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.stat {
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.about-image-area {
+  aspect-ratio: 4/5;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.about-image-area::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+/* ========== BOOKING ========== */
+#booking { background: var(--bg-primary); }
+
+.booking-layout {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.booking-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.booking-info p {
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.booking-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.booking-detail .icon { font-size: 1.2rem; width: 28px; text-align: center; }
+.booking-detail a { color: var(--text-primary); text-decoration: none; transition: color 0.3s; }
+.booking-detail a:hover { color: var(--accent); }
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-group label {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-group select { cursor: pointer; }
+.form-group select option { background: var(--bg-card); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.submit-btn {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 18px 40px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+
+.submit-btn:hover { background: var(--accent-glow); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,68,42,0.3); }
+
+/* ========== CONTACT / FOOTER ========== */
+footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 64px 24px 32px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .nav-logo { font-size: 1.1rem; display: inline-block; margin-bottom: 16px; }
+
+.footer-brand p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+.footer-col a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--accent); }
+
+.social-links { display: flex; gap: 16px; margin-top: 8px; }
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.footer-bottom a { color: var(--gold-dim); text-decoration: none; }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ========== PHONE BAR (Mobile) ========== */
+.phone-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--accent);
+  padding: 14px 24px;
+  text-align: center;
+}
+
+.phone-bar a {
+  font-family: var(--font-condensed);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .mobile-toggle { display: flex; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: rgba(10,10,10,0.98);
+    padding: 24px;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero h1 { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+  .about-layout { grid-template-columns: 1fr; gap: 40px; }
+  .about-image-area { aspect-ratio: 16/9; }
+  .booking-layout { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .phone-bar { display: block; }
+  footer { padding-bottom: 80px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  section { padding: 72px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Iron <span>Rose</span> Tattoo</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#booking">Book</a></li>
+    </ul>
+    <a href="#booking" class="nav-cta">Request Booking</a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-tagline">Eugene, Oregon — Est. 2019</p>
+    <h1>Ink That<br>Tells <span class="accent">Your</span><br>Story</h1>
+    <p class="hero-sub">Custom tattoo art rooted in craft, precision, and personal meaning. Walk-ins welcome — consultations always free.</p>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn-primary">Book a Session</a>
+      <a href="#gallery" class="btn-outline">View Our Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Our Services</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">✦</span>
+      <h3>Custom Tattoos</h3>
+      <p>Original designs created from your vision. We work with you from concept to final piece.</p>
+      <p class="service-price">Starting at $150/hr</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">◈</span>
+      <h3>Fine Line &amp; Minimal</h3>
+      <p>Delicate, detailed work with clean lines. Perfect for subtle, elegant pieces.</p>
+      <p class="service-price">Starting at $120/hr</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">⬥</span>
+      <h3>Traditional &amp; Neo-Trad</h3>
+      <p>Bold color, strong outlines, and timeless American traditional style.</p>
+      <p class="service-price">Starting at $150/hr</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">◉</span>
+      <h3>Blackwork &amp; Geometric</h3>
+      <p>High-contrast black ink, mandalas, sacred geometry, and ornamental work.</p>
+      <p class="service-price">Starting at $140/hr</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">✧</span>
+      <h3>Cover-ups &amp; Rework</h3>
+      <p>Transform or refresh existing tattoos. Free consultation for all cover-up projects.</p>
+      <p class="service-price">Free Consultation</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">⊕</span>
+      <h3>Piercings</h3>
+      <p>Professional body piercings with premium jewelry. Walk-ins welcome.</p>
+      <p class="service-price">Starting at $40</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <p class="section-label">Our Portfolio</p>
+    <h2 class="section-title">Recent Work</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gallery-tags reveal">
+    <button class="gallery-tag active">All</button>
+    <button class="gallery-tag">Blackwork</button>
+    <button class="gallery-tag">Traditional</button>
+    <button class="gallery-tag">Fine Line</button>
+    <button class="gallery-tag">Realism</button>
+    <button class="gallery-tag">Color</button>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder"><span class="icon">🖼</span>Blackwork Sleeve</div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder"><span class="icon">🖼</span>Rose Traditional</div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder"><span class="icon">🖼</span>Fine Line Portrait</div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder"><span class="icon">🖼</span>Geometric Mandala</div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder"><span class="icon">🖼</span>Color Realism</div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder"><span class="icon">🖼</span>Neo-Traditional</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <p class="section-label">The Studio</p>
+    <h2 class="section-title">About Iron Rose</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="about-layout">
+    <div class="about-text reveal">
+      <p>Founded in the heart of downtown Eugene, Iron Rose Tattoo was built on a simple belief: great ink starts with listening. Every piece we create begins with your story — your memories, your meaning, your vision — and ends with art you'll carry proudly for life.</p>
+      <p>Our artists bring over 30 combined years of experience across styles ranging from fine-line minimalism to full-color realism. We run a clean, comfortable, judgement-free studio where first-timers and collectors alike feel at home.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Years Open</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3K+</div>
+          <div class="stat-label">Tattoos Done</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">4.9</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-area reveal">
+      <span style="font-size:2rem;opacity:0.4;">📷</span>
+      Studio Photo
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-header reveal">
+    <p class="section-label">Get Started</p>
+    <h2 class="section-title">Request a Booking</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="booking-layout">
+    <div class="booking-info reveal">
+      <h3>How It Works</h3>
+      <p>Fill out the form with your tattoo idea and we'll get back to you within 24 hours to schedule a free consultation. Walk-ins are also welcome during business hours.</p>
+      <div class="booking-detail">
+        <span class="icon">📍</span>
+        <span>285 E Broadway, Eugene, OR 97401</span>
+      </div>
+      <div class="booking-detail">
+        <span class="icon">📞</span>
+        <a href="tel:+15415551234">(541) 555-1234</a>
+      </div>
+      <div class="booking-detail">
+        <span class="icon">🕐</span>
+        <span>Tue–Sat: 11am – 8pm &nbsp;|&nbsp; Sun–Mon: Closed</span>
+      </div>
+      <div class="booking-detail">
+        <span class="icon">📧</span>
+        <a href="mailto:info@ironrosetattoo.com">info@ironrosetattoo.com</a>
+      </div>
+      <div class="booking-detail">
+        <span class="icon">📸</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener">@ironrosetattoo</a>
+      </div>
+    </div>
+    <form class="booking-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="John" required>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="john@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="(503) 555-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="service">Service</label>
+        <select id="service">
+          <option value="">Select a service...</option>
+          <option>Custom Tattoo</option>
+          <option>Fine Line / Minimal</option>
+          <option>Traditional / Neo-Trad</option>
+          <option>Blackwork / Geometric</option>
+          <option>Cover-up / Rework</option>
+          <option>Piercing</option>
+          <option>Not sure — need consultation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Tell Us About Your Idea</label>
+        <textarea id="message" placeholder="Describe your tattoo idea, placement, size, and any reference images you have..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Iron <span>Rose</span> Tattoo</a>
+      <p>Eugene's home for custom tattoo art. Every piece is personal. Walk-ins welcome.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://facebook.com" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="https://tiktok.com" class="social-link" target="_blank" rel="noopener" aria-label="TikTok">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Studio Hours</h4>
+      <ul>
+        <li>Tuesday – Saturday</li>
+        <li>11:00 AM – 8:00 PM</li>
+        <li style="margin-top:8px;">Sunday – Monday</li>
+        <li>Closed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Iron Rose Tattoo. All rights reserved.</p>
+    <p>Website by <a href="#">Trailmark Digital</a></p>
+  </div>
+</footer>
+
+<!-- TAP TO CALL BAR (Mobile) -->
+<div class="phone-bar">
+  <a href="tel:+15415551234">📞 &nbsp; Tap to Call — (541) 555-1234</a>
+</div>
+
+<script>
+// Mobile menu toggle
+const toggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+// Close menu on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Scroll reveal
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+revealElements.forEach(el => observer.observe(el));
+
+// Gallery tag toggle
+document.querySelectorAll('.gallery-tag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    document.querySelectorAll('.gallery-tag').forEach(t => t.classList.remove('active'));
+    tag.classList.add('active');
+  });
+});
+
+// Form submit handler (demo)
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.textContent = '✓ REQUEST SENT';
+  btn.style.background = '#2a7d4f';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'SEND REQUEST';
+    btn.style.background = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
